@@ -1,0 +1,1180 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>HAPPY BIRTHDAY</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700&family=Mrs+Saint+Delafield&display=swap">
+<style>
+/* A midnight terrace: a countdown to the day, then an aurora, a crescent moon, stars and
+   embers, a birthday melody, a cake whose candles go out one by one with a breath, smoke
+   and a soft chime, rose petals after the wish, and a letter that opens once the last
+   flame has gone. */
+:root {
+  color-scheme: dark;
+  --midnight: #0d0a18;
+  --plum: #1d1530;
+  --gold: #e8c98b;
+  --gold-soft: #f3dfb4;
+  --blush: #efb1b6;
+  --wine: #8f2e43;
+  --cream: #f7efe2;
+  --ink: #241b2f;
+  --mist: #aca2c2;
+  --wax: #f2b872;
+  --serif: "Cormorant Garamond", "Times New Roman", serif;
+  --script: "Mrs Saint Delafield", "Brush Script MT", cursive;
+  --sans: "Manrope", system-ui, -apple-system, sans-serif;
+}
+
+[hidden] { display: none !important; }
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(70% 50% at 50% 0%, rgba(232, 201, 139, 0.16), transparent 72%),
+    linear-gradient(180deg, var(--midnight) 0%, #17112a 55%, var(--plum) 100%);
+  background-attachment: fixed;
+  color: var(--cream);
+  font: 400 16px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Fixed decorative sky. Clipped so it never widens the page. */
+.sky {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(5, 3, 12, 0.65));
+}
+
+.aurora {
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(40% 25% at 30% 30%, rgba(143, 46, 67, 0.28), transparent 70%),
+    radial-gradient(35% 22% at 72% 62%, rgba(232, 201, 139, 0.16), transparent 70%);
+  filter: blur(30px);
+  animation: drift 22s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  0% { transform: translate3d(-2%, 0, 0) scale(1); }
+  100% { transform: translate3d(3%, -2%, 0) scale(1.06); }
+}
+
+.moon-wrap {
+  position: absolute;
+  top: 7vh;
+  right: 12vw;
+  width: 64px;
+  height: 64px;
+}
+.moon-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -80px;
+  background: radial-gradient(circle, rgba(240, 220, 170, 0.22), transparent 62%);
+}
+.moon {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #fbf4de, #e7d29c);
+  -webkit-mask: radial-gradient(circle 26px at 72% 28%, transparent 25px, #000 26px);
+          mask: radial-gradient(circle 26px at 72% 28%, transparent 25px, #000 26px);
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #fff6e0;
+  box-shadow: 0 0 6px 1px rgba(255, 246, 224, 0.6);
+  animation: twinkle 4s ease-in-out var(--d, 0s) infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+.ember {
+  position: absolute;
+  bottom: -12px;
+  left: var(--x);
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--gold-soft);
+  box-shadow: 0 0 8px 2px rgba(232, 201, 139, 0.55);
+  opacity: 0;
+  animation: rise var(--t, 10s) linear var(--d, 0s) infinite;
+}
+
+@keyframes rise {
+  0% { transform: translate(0, 0); opacity: 0; }
+  15% { opacity: 0.9; }
+  100% { transform: translate(18px, -110vh); opacity: 0; }
+}
+
+.shoot {
+  position: absolute;
+  top: 14%;
+  left: 8%;
+  width: 150px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #fff6dc);
+  box-shadow: 0 0 10px 2px rgba(255, 246, 220, 0.5);
+  transform-origin: left center;
+  opacity: 0;
+}
+.shoot.go { animation: shoot 1.6s ease-out both; }
+
+@keyframes shoot {
+  0% { opacity: 0; transform: translate(0, 0) rotate(-24deg); }
+  12% { opacity: 1; }
+  100% { opacity: 0; transform: translate(70vw, 38vh) rotate(-24deg); }
+}
+
+/* Rose petals after the wish */
+.petals {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+.petal {
+  position: absolute;
+  top: -6vh;
+  width: 10px;
+  height: 14px;
+  border-radius: 0 100% 0 100%;
+  background: linear-gradient(135deg, #f7d2d6, #d9808f);
+  opacity: 0;
+}
+.petals.on .petal {
+  animation: fall var(--t, 9s) cubic-bezier(0.3, 0.1, 0.6, 1) var(--d, 0s) both;
+}
+
+@keyframes fall {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg); }
+  10% { opacity: 0.95; }
+  100% { opacity: 0; transform: translate3d(var(--sway, 0px), 110vh, 0) rotate(540deg); }
+}
+
+/* Tap sparkles */
+.fx {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+}
+.spark {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  border-radius: 50%;
+  background: var(--gold-soft);
+  box-shadow: 0 0 8px 2px rgba(232, 201, 139, 0.6);
+  animation: spark 0.9s ease-out forwards;
+}
+@keyframes spark {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; }
+}
+
+/* Sound toggle */
+.mute {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top, 0px));
+  right: max(14px, env(safe-area-inset-right, 0px));
+  z-index: 4;
+  appearance: none;
+  background: rgba(13, 10, 24, 0.5);
+  border: 1px solid rgba(232, 201, 139, 0.3);
+  color: var(--mist);
+  font: 600 11px/1 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 9px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.mute:hover { color: var(--gold-soft); border-color: var(--gold); }
+.mute:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* Layout */
+.stage {
+  position: relative;
+  z-index: 1;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-block: 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Countdown */
+.countdown {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: opacity 1s ease, transform 1s ease;
+}
+.countdown.gone { opacity: 0; transform: translateY(-10px); }
+.countdown > * {
+  animation: rise-in 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 0.2s);
+}
+.countdown .when {
+  margin: 0 0 30px;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  color: var(--mist);
+}
+.units {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.unit {
+  min-width: 76px;
+  padding: 18px 12px 14px;
+  border: 1px solid rgba(232, 201, 139, 0.28);
+  border-radius: 14px;
+  background: rgba(232, 201, 139, 0.05);
+  box-shadow: inset 0 1px 0 rgba(255, 246, 224, 0.06);
+}
+.num {
+  display: block;
+  font: 500 clamp(44px, 10vw, 68px)/1 var(--serif);
+  font-variant-numeric: tabular-nums;
+  color: var(--gold-soft);
+}
+.lbl {
+  display: block;
+  margin-top: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mist);
+}
+
+/* Intro: each piece rises in turn */
+.intro > * {
+  animation: rise-in 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 0.2s);
+}
+
+.ornament {
+  display: block;
+  position: relative;
+  width: 140px;
+  height: 9px;
+  margin: 0 auto 18px;
+  background: linear-gradient(90deg, transparent, var(--gold) 50%, transparent) center / 100% 1px no-repeat;
+}
+.ornament::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  background: var(--gold);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--mist);
+}
+
+h1 {
+  margin: 0;
+  font: 400 clamp(52px, 11vw, 88px)/0.98 var(--serif);
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+h1 em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--blush);
+  background: linear-gradient(90deg, var(--gold-soft), var(--blush) 45%, var(--gold-soft));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+          background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 7s linear infinite;
+}
+
+@keyframes shimmer {
+  to { background-position: 200% center; }
+}
+
+/* Cake */
+.cake {
+  position: relative;
+  width: min(280px, 70vw);
+  height: 230px;
+  margin: 40px auto 24px;
+}
+
+/* Warm light from the candles, which fades as they go out */
+.halo {
+  position: absolute;
+  left: 50%;
+  top: 60px;
+  width: 340px;
+  height: 260px;
+  margin: -130px 0 0 -170px;
+  background: radial-gradient(closest-side, rgba(242, 184, 114, 0.26), transparent);
+  transition: opacity 3.5s ease;
+  pointer-events: none;
+}
+.halo.off { opacity: 0; }
+
+/* A soft puff of air across the candles when the wish is made */
+.breath {
+  position: absolute;
+  left: -30%;
+  right: -30%;
+  top: -60px;
+  height: 200px;
+  background: radial-gradient(closest-side, rgba(255, 250, 240, 0.18), transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+.breath.go { animation: puff 1.2s ease-out both; }
+
+@keyframes puff {
+  0% { opacity: 0; transform: translateX(-40px) scaleX(0.7); }
+  35% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(40px) scaleX(1.2); }
+}
+
+.candles {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 144px;
+  height: 52px;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: flex-end;
+}
+
+.candle {
+  position: relative;
+  width: 10px;
+  height: 52px;
+  border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(90deg, #fffaf0, #eadbc0 60%, #c9b490);
+  box-shadow: inset 0 -1px 0 rgba(143, 46, 67, 0.25);
+}
+
+/* The wick, which glows orange for a moment after the flame goes */
+.wick {
+  position: absolute;
+  left: 50%;
+  top: -1px;
+  width: 2px;
+  height: 3px;
+  margin-left: -1px;
+  border-radius: 50%;
+  background: #ffb46b;
+  box-shadow: 0 0 6px 2px rgba(255, 130, 60, 0.7);
+  opacity: 0;
+}
+.candle.snuffed .wick { animation: wick 5s ease-out both; }
+
+@keyframes wick {
+  0% { opacity: 0; }
+  6% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Smoke that curls up from the wick */
+.smoke {
+  position: absolute;
+  left: 50%;
+  top: -6px;
+  width: 3px;
+  height: 54px;
+  margin-left: -1.5px;
+  border-radius: 50%;
+  background: linear-gradient(to top, rgba(230, 226, 236, 0.5), rgba(230, 226, 236, 0));
+  filter: blur(1px);
+  opacity: 0;
+  transform-origin: 50% 100%;
+}
+.candle.snuffed .smoke { animation: smoke 3.6s ease-out 0.4s both; }
+
+@keyframes smoke {
+  0% { opacity: 0; transform: translateY(6px) scaleX(1); }
+  15% { opacity: 0.9; }
+  60% { transform: translate(3px, -18px) scaleX(1.8) skewX(-8deg); }
+  100% { opacity: 0; transform: translate(10px, -46px) scaleX(3) skewX(-14deg); filter: blur(4px); }
+}
+
+.flame {
+  position: absolute;
+  left: 50%;
+  top: -22px;
+  width: 12px;
+  height: 20px;
+  margin-left: -6px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: radial-gradient(circle at 50% 70%, #fff7e0 0 22%, var(--wax) 60%, #e0703f 100%);
+  box-shadow: 0 0 18px 6px rgba(242, 184, 114, 0.35);
+  transform-origin: 50% 100%;
+  animation: flicker 1.9s ease-in-out var(--fd, 0s) infinite;
+}
+
+/* Each flame leans, shrinks, dims to an ember and goes out over about 1.8 seconds */
+.flame.dying {
+  animation: gutter 1.8s ease-in forwards;
+}
+
+@keyframes flicker {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(0.9, 1.07); }
+}
+
+@keyframes gutter {
+  0% { opacity: 1; transform: translate(0, 0) scale(1, 1); }
+  15% { opacity: 1; transform: translate(-1px, -1px) scale(0.92, 1.08); }
+  35% { opacity: 1; transform: translate(2px, -3px) scale(0.8, 1.12); }
+  60% { opacity: 0.85; transform: translate(-1px, -6px) scale(0.5, 0.7); }
+  80% { opacity: 0.5; transform: translate(0, -9px) scale(0.22, 0.36); filter: blur(1px); }
+  100% { opacity: 0; transform: translate(0, -12px) scale(0.06, 0.1); filter: blur(1px); }
+}
+
+.cake-body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 130px;
+  border-radius: 16px 16px 12px 12px;
+  background: linear-gradient(#f7ebdc, #e3c9b2);
+  box-shadow: inset 0 -18px 0 rgba(232, 201, 139, 0.55);
+}
+
+.frosting {
+  position: absolute;
+  left: -6px;
+  right: -6px;
+  top: -14px;
+  height: 34px;
+  border-radius: 18px 18px 8px 8px;
+  background: var(--cream);
+}
+
+.plate {
+  position: absolute;
+  left: -34px;
+  right: -34px;
+  bottom: -12px;
+  height: 16px;
+  border-radius: 50%;
+  background: #2a2140;
+  border: 1px solid rgba(232, 201, 139, 0.35);
+  box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.6);
+}
+
+/* Buttons and hints */
+.blow {
+  appearance: none;
+  margin-top: 8px;
+  border: 1px solid rgba(232, 201, 139, 0.55);
+  background: rgba(232, 201, 139, 0.06);
+  color: var(--gold-soft);
+  font: 600 13px/1 var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 16px 30px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+}
+.blow:hover {
+  background: rgba(232, 201, 139, 0.14);
+  box-shadow: 0 0 30px -6px rgba(232, 201, 139, 0.5);
+}
+.blow:focus-visible,
+.again button:focus-visible,
+.song button:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.blow:disabled { opacity: 0.55; cursor: default; box-shadow: none; }
+
+.hint {
+  margin: 16px 0 0;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--mist);
+}
+
+/* Letter: paper that tilts a little toward the pointer, with a light sheen that follows it */
+.surat {
+  position: relative;
+  width: 100%;
+  max-width: 580px;
+  margin-top: 44px;
+  padding: 52px 40px 72px;
+  background:
+    radial-gradient(120% 80% at 50% 0%, #fffaf1, transparent 70%),
+    var(--cream);
+  color: var(--ink);
+  border-radius: 4px;
+  text-align: left;
+  box-shadow: 0 40px 80px -36px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(232, 201, 139, 0.25);
+  transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.5s ease;
+}
+.surat::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(143, 46, 67, 0.22);
+  border-radius: 2px;
+  pointer-events: none;
+}
+.surat::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 30%), rgba(255, 255, 255, 0.7), transparent 45%);
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+@keyframes reveal {
+  from { opacity: 0; filter: blur(6px); transform: translateY(10px); }
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+
+.surat.show > * {
+  animation: reveal 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 0.45s + 0.3s);
+}
+
+.surat p { margin: 0 0 18px; font-size: 19px; line-height: 1.65; }
+.surat .lead {
+  margin-bottom: 26px;
+  font: italic 500 36px/1.1 var(--serif);
+  color: var(--wine);
+  text-wrap: balance;
+}
+.surat .rule {
+  width: 64px;
+  height: 1px;
+  margin: 26px auto 22px;
+  background: var(--wine);
+  opacity: 0.6;
+}
+.surat .final {
+  margin: 0;
+  text-align: center;
+  font: italic 500 48px/1.05 var(--serif);
+  color: var(--wine);
+}
+.heart-glow {
+  animation: glow 3.2s ease-in-out infinite;
+}
+@keyframes glow {
+  0%, 100% { text-shadow: 0 0 0 rgba(143, 46, 67, 0); }
+  50% { text-shadow: 0 0 18px rgba(143, 46, 67, 0.25); }
+}
+.surat .sign {
+  margin: 26px 0 0;
+  text-align: right;
+  font: 400 44px/1 var(--script);
+  color: var(--ink);
+}
+
+.seal {
+  position: absolute;
+  left: 36px;
+  bottom: -24px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 35% 30%, #d97a8a, var(--wine) 70%);
+  color: #f9e3e6;
+  box-shadow: 0 10px 22px -8px rgba(0, 0, 0, 0.55), inset 0 0 0 3px rgba(255, 255, 255, 0.08);
+}
+.seal svg { width: 22px; height: 22px; }
+
+/* Song and relight */
+.song {
+  margin-top: 14px;
+}
+.again {
+  margin-top: 36px;
+  text-align: center;
+}
+.again.show { animation: reveal 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.again button,
+.song button {
+  appearance: none;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid rgba(172, 162, 194, 0.45);
+  color: var(--mist);
+  font: 600 12px/1 var(--sans);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 10px 4px;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.again button:hover,
+.song button:hover { color: var(--gold-soft); border-color: var(--gold); }
+
+@media (prefers-reduced-motion: reduce) {
+  .intro > *, .countdown > *, .surat.show > *, .again.show,
+  .shoot, .ember, .star, .petal, .spark, .flame, .aurora, .moon-wrap,
+  .breath, .smoke, .wick, h1 em, .heart-glow {
+    animation: none;
+  }
+  .flame.dying { animation: none; opacity: 0; }
+  .smoke, .wick, .breath { display: none; }
+  .halo, .blow, .again button, .song button, .mute, .surat, .countdown { transition: none; }
+  .surat { transform: none; }
+  .petals, .fx { display: none; }
+}
+</style>
+
+<div class="sky" aria-hidden="true">
+  <div class="aurora"></div>
+  <div class="moon-wrap"><i class="moon"></i></div>
+  <i class="star" style="top: 11%; left: 14%; --d: 0s"></i>
+  <i class="star" style="top: 20%; left: 82%; --d: 1.3s"></i>
+  <i class="star" style="top: 34%; left: 6%; --d: 2.1s"></i>
+  <i class="star" style="top: 9%; left: 58%; --d: 0.7s"></i>
+  <i class="star" style="top: 46%; left: 91%; --d: 3.2s"></i>
+  <i class="star" style="top: 62%; left: 22%; --d: 1.8s"></i>
+  <i class="star" style="top: 71%; left: 70%; --d: 2.6s"></i>
+  <i class="star" style="top: 83%; left: 40%; --d: 0.4s"></i>
+  <i class="star" style="top: 27%; left: 44%; --d: 3.8s"></i>
+  <i class="star" style="top: 55%; left: 12%; --d: 2.9s"></i>
+  <i class="star" style="top: 90%; left: 88%; --d: 1.1s"></i>
+  <i class="star" style="top: 40%; left: 66%; --d: 4.4s"></i>
+  <i class="ember" style="--x: 8%; --d: 0s; --t: 11s"></i>
+  <i class="ember" style="--x: 19%; --d: 2.4s; --t: 13s"></i>
+  <i class="ember" style="--x: 31%; --d: 5.1s; --t: 10s"></i>
+  <i class="ember" style="--x: 44%; --d: 1.2s; --t: 14s"></i>
+  <i class="ember" style="--x: 56%; --d: 3.7s; --t: 12s"></i>
+  <i class="ember" style="--x: 67%; --d: 6.3s; --t: 11s"></i>
+  <i class="ember" style="--x: 78%; --d: 0.6s; --t: 13s"></i>
+  <i class="ember" style="--x: 88%; --d: 4.4s; --t: 10s"></i>
+  <i class="ember" style="--x: 95%; --d: 7.8s; --t: 15s"></i>
+  <i class="shoot" id="shoot"></i>
+</div>
+
+<div class="petals" id="petals" aria-hidden="true"></div>
+<div class="fx" aria-hidden="true"></div>
+<button class="mute" id="mute" type="button" aria-pressed="false">Suara: nyala</button>
+
+<main class="stage">
+  <section class="countdown" id="countdown" aria-label="Hitungan mundur ke hari ulang tahun">
+    <span class="ornament" style="--i: 0" aria-hidden="true"></span>
+    <p class="eyebrow" id="cd-eyebrow" style="--i: 1">Menuju hari istimewamu</p>
+    <p class="when" style="--i: 2">Sabtu, 12 Desember 2026 · 00:00 WITA</p>
+    <div class="units" style="--i: 3">
+      <div class="unit"><span class="num" id="cd-d">--</span><span class="lbl">Hari</span></div>
+      <div class="unit"><span class="num" id="cd-h">--</span><span class="lbl">Jam</span></div>
+      <div class="unit"><span class="num" id="cd-m">--</span><span class="lbl">Menit</span></div>
+      <div class="unit"><span class="num" id="cd-s">--</span><span class="lbl">Detik</span></div>
+    </div>
+  </section>
+
+  <div class="intro" id="intro" hidden>
+    <span class="ornament" style="--i: 0" aria-hidden="true"></span>
+    <p class="eyebrow" style="--i: 1">Untukmu, di malam istimewa ini</p>
+    <h1 style="--i: 2">Selamat <em>ulang tahun</em></h1>
+
+    <div class="cake" role="img" aria-label="Kue ulang tahun dengan lima lilin" style="--i: 3">
+      <div class="breath" id="breath"></div>
+      <div class="halo" id="halo"></div>
+      <div class="candles">
+        <span class="candle"><i class="wick"></i><i class="smoke"></i><i class="flame" style="--fd: 0s"></i></span>
+        <span class="candle"><i class="wick"></i><i class="smoke"></i><i class="flame" style="--fd: -0.6s"></i></span>
+        <span class="candle"><i class="wick"></i><i class="smoke"></i><i class="flame" style="--fd: -1.1s"></i></span>
+        <span class="candle"><i class="wick"></i><i class="smoke"></i><i class="flame" style="--fd: -0.3s"></i></span>
+        <span class="candle"><i class="wick"></i><i class="smoke"></i><i class="flame" style="--fd: -1.5s"></i></span>
+      </div>
+      <div class="cake-body"><div class="frosting"></div></div>
+      <div class="plate"></div>
+    </div>
+
+    <button class="blow" id="blow" type="button" style="--i: 4">Tiup lilinnya</button>
+    <p class="hint" id="hint">Ketuk tombol, atau tekan Spasi / Enter untuk meniup lilin</p>
+    <div class="song" id="song" hidden>
+      <button type="button" id="song-btn">Putar lagu</button>
+    </div>
+  </div>
+
+  <section class="surat" id="surat" hidden>
+    <p class="lead" style="--i: 0">Untuk kamu, yang malam ini bertambah satu tahun.</p>
+    <p style="--i: 1">"Setiap detik yang tersisa, aku ingin kamu tahu bahwa kamu berarti."</p>
+    <p style="--i: 2">Kamu sudah melewati banyak hal yang tidak mudah. Dan kamu masih di sini, masih berjalan, masih mencoba. Itu sudah lebih dari cukup untuk dibanggakan.</p>
+    <p style="--i: 3">Jangan remehkan langkah kecil. Langkah yang diambil dengan konsisten, sekecil apa pun, akan membawamu jauh di kemudian hari.</p>
+    <p style="--i: 4">And ya jangan bandingin diri lu sama orang lain karena setiap orang pasti punya perjalan hidup yang berbeda beda. oh ya maafin gua kalo gua banyak salah sama lu.</p>
+    <p style="--i: 5">Lu Lebih Kuat Kok Dari Yang lu Kira.</p>
+    <div class="rule" style="--i: 6" aria-hidden="true"></div>
+    <p class="final" style="--i: 7"><span class="heart-glow">Happy Birthday.</span></p>
+    <p class="sign" style="--i: 8">Hadia Kecil Dari W "Karisz".</p>
+    <span class="seal" style="--i: 9" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.1C1 8.6 3.2 5 6.8 5c2 0 3.6 1.1 5.2 3 1.6-1.9 3.2-3 5.2-3 3.6 0 5.8 3.6 4.3 6.9C19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>
+    </span>
+  </section>
+
+  <div class="again" id="again" hidden>
+    <button type="button" id="again-btn">Nyalakan lagi lilinnya</button>
+  </div>
+</main>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 12 Desember 2026, 00:00 WITA (UTC+8), as one absolute moment for every viewer
+  var TARGET = Date.UTC(2026, 11, 11, 16, 0, 0);
+  var BEAT = 0.46; // seconds per beat, about 130 BPM
+
+  // "Happy Birthday" as [note, beats]
+  var NOTE = { G4: 392, A4: 440, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99 };
+  var SONG = [
+    ['G4', 0.5], ['G4', 0.5], ['A4', 1], ['G4', 1], ['C5', 1], ['B4', 2],
+    ['G4', 0.5], ['G4', 0.5], ['A4', 1], ['G4', 1], ['D5', 1], ['C5', 2],
+    ['G4', 0.5], ['G4', 0.5], ['G5', 1], ['E5', 1], ['C5', 1], ['B4', 1], ['A4', 2],
+    ['F5', 0.5], ['F5', 0.5], ['E5', 1], ['C5', 1], ['D5', 1], ['C5', 2]
+  ];
+
+  var START = 300;   // a breath of air first, then the first flame starts to go
+  var GAP = 650;     // time between one candle and the next
+  var DIE = 1800;    // how long one flame takes to go out
+
+  var countdownEl = document.getElementById('countdown');
+  var introEl = document.getElementById('intro');
+  var cdEyebrow = document.getElementById('cd-eyebrow');
+  var dEl = document.getElementById('cd-d');
+  var hEl = document.getElementById('cd-h');
+  var mEl = document.getElementById('cd-m');
+  var sEl = document.getElementById('cd-s');
+  var btn = document.getElementById('blow');
+  var hint = document.getElementById('hint');
+  var songWrap = document.getElementById('song');
+  var songBtn = document.getElementById('song-btn');
+  var mute = document.getElementById('mute');
+  var surat = document.getElementById('surat');
+  var again = document.getElementById('again');
+  var againBtn = document.getElementById('again-btn');
+  var shoot = document.getElementById('shoot');
+  var petalsEl = document.getElementById('petals');
+  var halo = document.getElementById('halo');
+  var breath = document.getElementById('breath');
+  var fx = document.querySelector('.fx');
+  var candles = document.querySelectorAll('.candle');
+  var flames = document.querySelectorAll('.flame');
+
+  var ctx = null;
+  var muted = false;
+  var blown = false;
+  var timers = [];
+  var timer = null;
+
+  /* Sound is synthesized with Web Audio, so there is no file to load. */
+  function getCtx() {
+    try {
+      if (!ctx) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        ctx = new AC();
+      }
+      return ctx;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  // Resolves to a running audio context, or null while the browser still blocks sound
+  function unlock() {
+    var c = getCtx();
+    if (!c) return Promise.resolve(null);
+    if (c.state === 'running') return Promise.resolve(c);
+    return c.resume().then(function () {
+      return c.state === 'running' ? c : null;
+    }, function () {
+      return null;
+    });
+  }
+
+  function unlockOnce() { unlock(); }
+
+  function play(fn) {
+    if (muted) return;
+    try { fn(); } catch (e) { /* audio is optional */ }
+  }
+
+  // A short breath of noise, shaped by a band-pass filter
+  function puff(dur, freq, vol) {
+    var c = ctx;
+    if (!c || c.state !== 'running') return;
+    var len = Math.floor(c.sampleRate * dur);
+    var buf = c.createBuffer(1, len, c.sampleRate);
+    var data = buf.getChannelData(0);
+    for (var i = 0; i < len; i++) {
+      data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2);
+    }
+    var src = c.createBufferSource();
+    src.buffer = buf;
+    var filter = c.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.value = freq;
+    filter.Q.value = 0.9;
+    var gain = c.createGain();
+    gain.gain.value = vol;
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(c.destination);
+    src.start();
+  }
+
+  // Four soft sine notes with a slow release and a faint echo
+  function chime() {
+    var c = ctx;
+    if (!c || c.state !== 'running') return;
+    var now = c.currentTime + 0.05;
+    var out = c.createGain();
+    out.gain.value = 0.7;
+    out.connect(c.destination);
+
+    var delay = c.createDelay(1);
+    delay.delayTime.value = 0.32;
+    var feedback = c.createGain();
+    feedback.gain.value = 0.38;
+    delay.connect(feedback);
+    feedback.connect(delay);
+    delay.connect(out);
+
+    var notes = [523.25, 659.25, 783.99, 1046.5]; // C5 E5 G5 C6
+    notes.forEach(function (freq, i) {
+      var t = now + i * 0.22;
+      var osc = c.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      var env = c.createGain();
+      env.gain.setValueAtTime(0.0001, t);
+      env.gain.exponentialRampToValueAtTime(0.14, t + 0.03);
+      env.gain.exponentialRampToValueAtTime(0.0001, t + 3.6);
+      osc.connect(env);
+      env.connect(out);
+      env.connect(delay);
+      osc.start(t);
+      osc.stop(t + 3.8);
+    });
+  }
+
+  // The birthday melody, played on a running context
+  function playSong(c) {
+    var t = c.currentTime + 0.1;
+    var out = c.createGain();
+    out.gain.value = 0.9;
+    out.connect(c.destination);
+
+    SONG.forEach(function (note) {
+      var len = note[1] * BEAT;
+      var f = NOTE[note[0]];
+
+      var osc = c.createOscillator();
+      osc.type = 'triangle';
+      osc.frequency.value = f;
+
+      var low = c.createOscillator();
+      low.type = 'sine';
+      low.frequency.value = f / 2;
+      var lowGain = c.createGain();
+      lowGain.gain.value = 0.35;
+
+      var env = c.createGain();
+      env.gain.setValueAtTime(0.0001, t);
+      env.gain.exponentialRampToValueAtTime(0.16, t + 0.03);
+      env.gain.setValueAtTime(0.14, t + len * 0.7);
+      env.gain.exponentialRampToValueAtTime(0.0001, t + len * 0.98);
+
+      osc.connect(env);
+      low.connect(lowGain);
+      lowGain.connect(env);
+      env.connect(out);
+
+      osc.start(t);
+      low.start(t);
+      osc.stop(t + len);
+      low.stop(t + len);
+      t += len;
+    });
+  }
+
+  function showSongBtn(show) {
+    songWrap.hidden = !show;
+  }
+
+  // When the countdown ends: play the song if the browser allows, otherwise offer a button
+  function autoPlaySong() {
+    if (muted) return;
+    if (ctx && ctx.state === 'running') {
+      playSong(ctx);
+    } else {
+      showSongBtn(true);
+    }
+  }
+
+  /* Timing helpers */
+  function later(fn, ms) {
+    timers.push(window.setTimeout(fn, ms));
+  }
+
+  function clearLater() {
+    timers.forEach(function (t) { window.clearTimeout(t); });
+    timers = [];
+  }
+
+  function showNext(el) {
+    el.hidden = false;
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { el.classList.add('show'); });
+    });
+  }
+
+  /* Countdown */
+  function pad(n) {
+    return n < 10 ? '0' + n : String(n);
+  }
+
+  function update() {
+    var diff = TARGET - Date.now();
+    if (diff <= 0) {
+      clearInterval(timer);
+      finishCountdown();
+      return;
+    }
+    var s = Math.floor(diff / 1000);
+    var d = Math.floor(s / 86400); s -= d * 86400;
+    var h = Math.floor(s / 3600); s -= h * 3600;
+    var m = Math.floor(s / 60); s -= m * 60;
+    dEl.textContent = pad(d);
+    hEl.textContent = pad(h);
+    mEl.textContent = pad(m);
+    sEl.textContent = pad(s);
+  }
+
+  function revealIntro() {
+    introEl.hidden = false;
+  }
+
+  function finishCountdown() {
+    dEl.textContent = '00';
+    hEl.textContent = '00';
+    mEl.textContent = '00';
+    sEl.textContent = '00';
+    cdEyebrow.textContent = 'Hari istimewamu telah tiba';
+    countdownEl.classList.add('gone');
+    autoPlaySong();
+    later(function () {
+      countdownEl.hidden = true;
+      revealIntro();
+    }, 1200);
+  }
+
+  /* Visual effects */
+  function scatterPetals() {
+    petalsEl.innerHTML = '';
+    for (var i = 0; i < 18; i++) {
+      var p = document.createElement('i');
+      p.className = 'petal';
+      p.style.left = (Math.random() * 100).toFixed(1) + '%';
+      p.style.setProperty('--d', (Math.random() * 3.5).toFixed(2) + 's');
+      p.style.setProperty('--t', (7 + Math.random() * 5).toFixed(2) + 's');
+      p.style.setProperty('--sway', ((Math.random() * 2 - 1) * 60).toFixed(0) + 'px');
+      petalsEl.appendChild(p);
+    }
+    petalsEl.classList.add('on');
+  }
+
+  function burst(x, y) {
+    for (var i = 0; i < 7; i++) {
+      var s = document.createElement('i');
+      var a = Math.random() * Math.PI * 2;
+      var r = 22 + Math.random() * 32;
+      s.className = 'spark';
+      s.style.left = x + 'px';
+      s.style.top = y + 'px';
+      s.style.setProperty('--dx', (Math.cos(a) * r).toFixed(1) + 'px');
+      s.style.setProperty('--dy', (Math.sin(a) * r).toFixed(1) + 'px');
+      s.addEventListener('animationend', function () { this.remove(); });
+      fx.appendChild(s);
+    }
+  }
+
+  /* The wish */
+  function blow() {
+    if (blown) return;
+    blown = true;
+    unlock();
+
+    btn.disabled = true;
+    btn.textContent = 'Lilinnya sudah padam';
+    hint.hidden = true;
+    breath.classList.add('go');
+    play(function () { puff(1.2, 700, 0.35); });
+
+    flames.forEach(function (flame, i) {
+      later(function () {
+        flame.classList.add('dying');
+        candles[i].classList.add('snuffed');
+        play(function () { puff(0.35, 1800, 0.1); });
+      }, START + i * GAP);
+    });
+
+    var lastStart = START + (flames.length - 1) * GAP;
+    var allOut = lastStart + DIE;
+
+    later(function () { halo.classList.add('off'); }, lastStart);
+    later(function () { play(chime); }, allOut - 100);
+
+    if (!reduce) {
+      later(function () { shoot.classList.add('go'); }, allOut);
+      later(scatterPetals, allOut + 300);
+    }
+    later(function () { showNext(surat); }, allOut + 400);
+    later(function () { showNext(again); }, allOut + 4400);
+  }
+
+  function relight() {
+    clearLater();
+    blown = false;
+    flames.forEach(function (flame) { flame.classList.remove('dying'); });
+    candles.forEach(function (candle) { candle.classList.remove('snuffed'); });
+    halo.classList.remove('off');
+    breath.classList.remove('go');
+    void breath.offsetWidth;
+    shoot.classList.remove('go');
+    void shoot.offsetWidth;
+    petalsEl.classList.remove('on');
+    petalsEl.innerHTML = '';
+    surat.classList.remove('show');
+    surat.hidden = true;
+    again.classList.remove('show');
+    again.hidden = true;
+    btn.disabled = false;
+    btn.textContent = 'Tiup lilinnya';
+    hint.hidden = false;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  }
+
+  /* Letter tilt and sheen */
+  surat.addEventListener('pointermove', function (e) {
+    if (reduce) return;
+    var r = surat.getBoundingClientRect();
+    var x = (e.clientX - r.left) / r.width;
+    var y = (e.clientY - r.top) / r.height;
+    surat.style.setProperty('--rx', ((0.5 - y) * 4).toFixed(2) + 'deg');
+    surat.style.setProperty('--ry', ((x - 0.5) * 5).toFixed(2) + 'deg');
+    surat.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+    surat.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+  });
+
+  surat.addEventListener('pointerleave', function () {
+    surat.style.setProperty('--rx', '0deg');
+    surat.style.setProperty('--ry', '0deg');
+  });
+
+  /* Input */
+  ['pointerdown', 'keydown'].forEach(function (ev) {
+    document.addEventListener(ev, unlockOnce, { once: true });
+  });
+
+  document.addEventListener('pointerdown', function (e) {
+    if (!reduce) burst(e.clientX, e.clientY);
+  });
+
+  // Space or Enter blows out the candles, unless a different button has focus
+  document.addEventListener('keydown', function (e) {
+    if (e.repeat) return;
+    var t = e.target;
+    if (t && t.tagName === 'BUTTON' && t !== btn) return;
+    if (blown || introEl.hidden || again.hidden === false) return;
+    if (e.key === ' ' || e.key === 'Spacebar' || e.key === 'Enter') {
+      e.preventDefault();
+      blow();
+    }
+  });
+
+  mute.addEventListener('click', function () {
+    muted = !muted;
+    mute.textContent = muted ? 'Suara: mati' : 'Suara: nyala';
+    mute.setAttribute('aria-pressed', muted ? 'true' : 'false');
+  });
+
+  songBtn.addEventListener('click', function () {
+    muted = false;
+    mute.textContent = 'Suara: nyala';
+    mute.setAttribute('aria-pressed', 'false');
+    unlock().then(function (c) {
+      if (c) {
+        playSong(c);
+        showSongBtn(false);
+      }
+    });
+  });
+
+  btn.addEventListener('click', blow);
+  againBtn.addEventListener('click', relight);
+
+  /* Start: countdown first, or straight to the cake if the day has already come */
+  if (Date.now() >= TARGET) {
+    countdownEl.hidden = true;
+    revealIntro();
+    showSongBtn(true);
+  } else {
+    update();
+    timer = setInterval(update, 250);
+  }
+})();
+</script>
+
+</body></html>
