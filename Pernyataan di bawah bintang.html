@@ -1,0 +1,466 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Pernyataan di bawah bintang</title>
+<meta name="claude:search" content="Halaman pernyataan cinta dari Raka untuk Aurel di bawah langit malam berbintang. Surat tampil paragraf demi paragraf, hati emas tergambar pelan, lalu ada pilihan Ya atau Tidak yang membuka WhatsApp. Nuansa malam, emas, dan mawar. Juga dikenal sebagai kartu confess atau surat cinta digital.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* Malam tanpa jeda: satu kolom terpusat, surat di bawah langit berbintang */
+:root {
+  --bg: #0e0709;
+  --fg: #f6ebe1;
+  --muted: #bca59d;
+  --gold: #e8c48a;
+  --gold-hi: #f6dfb0;
+  --rose: #d98089;
+  --line: rgba(232, 196, 138, 0.26);
+  --serif: "Cormorant Garamond", Garamond, Georgia, "Times New Roman", serif;
+  --sans: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  background: radial-gradient(ellipse 80% 60% at 50% -12%, #3b1a24 0%, rgba(59, 26, 36, 0) 70%), var(--bg);
+  color: var(--fg);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 44px 56px;
+}
+
+#sky {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.stage {
+  position: relative;
+  z-index: 1;
+  max-width: 540px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* Hati emas yang tergambar perlahan, lalu terisi */
+.halo {
+  display: block;
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 18px;
+  overflow: visible;
+  filter: drop-shadow(0 0 16px rgba(232, 196, 138, 0.5));
+}
+.halo path {
+  fill: rgba(217, 128, 137, 0);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 2.4s ease forwards 0.2s, fill 1.2s ease forwards 2.4s;
+}
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes fill {
+  to { fill: rgba(217, 128, 137, 0.22); }
+}
+
+.kicker {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+h1 {
+  margin: 0;
+  padding-bottom: 6px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(64px, 20vw, 104px);
+  line-height: 0.95;
+  background: linear-gradient(180deg, var(--gold-hi), var(--gold) 55%, var(--rose));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Surat: diapit dua garis emas, muncul bertahap */
+.letter {
+  margin: 34px 0 0;
+  padding: 30px 4px 26px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.letter p {
+  margin: 0 0 18px;
+  font-size: 17px;
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+.letter .sign {
+  margin: 22px 0 0;
+  text-align: right;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 22px;
+  color: var(--gold);
+}
+.rise {
+  opacity: 0;
+  animation: rise 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  animation-delay: var(--d, 0s);
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+.question {
+  margin: 40px 0 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(28px, 8vw, 36px);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.question em {
+  color: var(--gold);
+}
+
+.choices {
+  position: relative;
+  min-height: 210px;
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+.btn {
+  font: inherit;
+  font-weight: 600;
+  font-size: 16px;
+  min-height: 50px;
+  padding: 12px 28px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  white-space: nowrap;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-yes {
+  min-width: 150px;
+  color: #2a0f16;
+  background: linear-gradient(135deg, var(--gold-hi), var(--gold) 45%, var(--rose));
+  box-shadow: 0 10px 34px -6px rgba(232, 196, 138, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.02em;
+}
+.btn-yes:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 40px -6px rgba(232, 196, 138, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+.btn-no {
+  background: transparent;
+  color: var(--muted);
+  border-color: var(--line);
+}
+.btn-no.runaway {
+  position: absolute;
+  transition: left 0.3s ease, top 0.3s ease;
+}
+.btn:focus-visible {
+  outline: 2px solid var(--gold-hi);
+  outline-offset: 4px;
+}
+
+.answer {
+  padding: 16px 0 6px;
+  outline: none;
+}
+.answer h2 {
+  margin: 0 0 12px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(38px, 11vw, 52px);
+  line-height: 1.05;
+  color: var(--gold-hi);
+}
+.answer p {
+  margin: 0 0 10px;
+  font-size: 17px;
+  color: var(--muted);
+}
+.answer .sign {
+  margin: 18px 0 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 22px;
+  color: var(--gold);
+}
+
+/* Hati yang meledak dari tombol Ya */
+.pop {
+  position: fixed;
+  color: var(--gold);
+  font-size: 18px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .halo path {
+    animation: none;
+    stroke-dashoffset: 0;
+    fill: rgba(217, 128, 137, 0.22);
+  }
+  .rise {
+    animation: none;
+    opacity: 1;
+  }
+  .btn {
+    transition: none;
+  }
+}
+</style>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<main class="stage">
+  <svg class="halo" viewBox="0 0 24 24" aria-hidden="true">
+    <defs>
+      <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f6dfb0"/>
+        <stop offset="1" stop-color="#d98089"/>
+      </linearGradient>
+    </defs>
+    <path pathLength="1" stroke="url(#gold)" d="M12 20.5s-7.5-4.35-9.3-9.1C1.5 8.3 3.6 5 7 5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.4 0 5.5 3.3 4.3 6.4C19.5 16.15 12 20.5 12 20.5z"/>
+  </svg>
+
+  <p class="kicker rise" style="--d: 0.1s">Malam ini, aku ingin jujur</p>
+  <h1 class="rise" style="--d: 0.3s">Aurel</h1>
+
+  <div class="letter">
+    <p class="rise" style="--d: 0.7s">Rel, ada hal yang terlalu lama kusimpan sendiri, sampai aku lupa bagaimana rasanya tidak memikirkanmu. Kamu hadir di hari-hariku dengan cara yang tenang, seperti cahaya yang tidak perlu diminta untuk menerangi. Dan entah sejak kapan, setiap ruang yang sepi terasa lebih hangat karena ada kamu di dalamnya.</p>
+    <p class="rise" style="--d: 1.2s">Aku suka segala hal darimu. Caramu tertawa, sampai aku sering lupa apa yang sedang kubicarakan. Caramu mendengarkan dengan sungguh-sungguh, dan caramu membuat hal-hal sederhana terasa seperti kenangan yang layak disimpan. Aku ingin lebih sering berada di dekatmu, dan belajar mencintaimu dengan cara yang paling jujur.</p>
+    <p class="rise" style="--d: 1.8s">Malam ini aku tidak ingin berpura-pura lagi. Aku jatuh cinta padamu, Aurel, perlahan dan tanpa rencana, tapi dengan keyakinan yang makin hari makin kuat. Kalau kamu mengizinkan, aku ingin menjadi tempatmu pulang, dan alasan kamu tersenyum di hari yang berat.</p>
+    <p class="sign rise" style="--d: 2.3s">Dengan segenap hati, karis</p>
+  </div>
+
+  <div id="ask" class="rise" style="--d: 2.7s">
+    <p class="question">Maukah kamu menjadi <em>pacarku?</em></p>
+    <div class="choices" id="choices">
+      <a class="btn btn-yes" id="yes" href="https://wa.me/6283184690664?text=Gua%20mau%20kok%20jadi%20pacar%20mu%20rak" target="_blank" rel="noopener noreferrer">Ya</a>
+      <a class="btn btn-no" id="no" href="https://wa.me/6283184690664?text=Dih%20najis%20w%20jadi%20pacar%20lu%20" target="_blank" rel="noopener noreferrer">Tidak</a>
+    </div>
+  </div>
+
+  <section class="answer rise" id="answer" tabindex="-1" aria-live="polite" hidden>
+    <h2>Terima kasih, Aurel.</h2>
+    <p>Malam ini terasa seperti awal dari sesuatu yang indah.</p>
+    <p>Aku akan menjagamu dengan seluruh hatiku, setiap hari.</p>
+    <p class="sign">risz</p>
+  </section>
+</main>
+
+<script>
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Langit berbintang dan bintang jatuh
+  var c = document.getElementById("sky");
+  var ctx = c.getContext("2d");
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var W = 0;
+  var H = 0;
+  var stars = [];
+  var streaks = [];
+  var t = 0;
+
+  function size() {
+    W = window.innerWidth;
+    H = window.innerHeight;
+    c.width = Math.round(W * dpr);
+    c.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    stars = [];
+    var n = Math.min(220, Math.round((W * H) / 5000));
+    for (var i = 0; i < n; i++) {
+      stars.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: 0.4 + Math.random() * 1.2,
+        p: Math.random() * Math.PI * 2,
+        s: 0.5 + Math.random() * 1.4
+      });
+    }
+  }
+
+  function streak(x, y, speed) {
+    var a = Math.PI / 4 + (Math.random() - 0.5) * 0.35;
+    streaks.push({ x: x, y: y, vx: Math.cos(a) * speed, vy: Math.sin(a) * speed, life: 1 });
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < stars.length; i++) {
+      var s = stars[i];
+      ctx.globalAlpha = 0.3 + 0.45 * (0.5 + 0.5 * Math.sin(t * s.s + s.p));
+      ctx.fillStyle = "#f6ebe1";
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    for (var j = streaks.length - 1; j >= 0; j--) {
+      var k = streaks[j];
+      var tx = k.x - k.vx * 12;
+      var ty = k.y - k.vy * 12;
+      var g = ctx.createLinearGradient(k.x, k.y, tx, ty);
+      g.addColorStop(0, "rgba(246, 223, 176, " + (0.95 * k.life) + ")");
+      g.addColorStop(1, "rgba(246, 223, 176, 0)");
+      ctx.strokeStyle = g;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(k.x, k.y);
+      ctx.lineTo(tx, ty);
+      ctx.stroke();
+      k.x += k.vx;
+      k.y += k.vy;
+      k.life -= 0.014;
+      if (k.life <= 0 || k.x > W + 40 || k.y > H + 40) streaks.splice(j, 1);
+    }
+  }
+
+  function loop() {
+    t += 0.012;
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  size();
+  draw();
+  if (!reduce) {
+    loop();
+    setInterval(function () {
+      if (document.hidden) return;
+      streak(Math.random() * W * 0.7, Math.random() * H * 0.35, 9 + Math.random() * 6);
+    }, 4200);
+  }
+  window.addEventListener("resize", function () {
+    size();
+    draw();
+  });
+
+  // Tombol Tidak kabur di dua usaha pertama. Usaha ketiga dibiarkan lewat ke WhatsApp.
+  var yes = document.getElementById("yes");
+  var no = document.getElementById("no");
+  var choices = document.getElementById("choices");
+  var ask = document.getElementById("ask");
+  var answer = document.getElementById("answer");
+
+  var labels = ["Tidak", "Jangan dong", "Masa sih?", "Pikir lagi", "Coba lagi"];
+  var dodges = 0;
+
+  // Cari posisi acak yang tidak menimpa tombol Ya. Kalau tidak ada yang bebas,
+  // pakai posisi yang paling jauh dari tombol Ya.
+  function place() {
+    var CW = choices.clientWidth;
+    var CH = choices.clientHeight;
+    var bw = no.offsetWidth;
+    var bh = no.offsetHeight;
+    var cr = choices.getBoundingClientRect();
+    var yr = yes.getBoundingClientRect();
+    var bestX = 0;
+    var bestY = 0;
+    var bestSep = -Infinity;
+    for (var tries = 0; tries < 80; tries++) {
+      var x = Math.random() * Math.max(0, CW - bw);
+      var y = Math.random() * Math.max(0, CH - bh);
+      var l = cr.left + x;
+      var tp = cr.top + y;
+      var sepX = Math.max(yr.left - (l + bw), l - yr.right);
+      var sepY = Math.max(yr.top - (tp + bh), tp - yr.bottom);
+      var sep = Math.max(sepX, sepY);
+      if (sep >= 12) {
+        bestX = x;
+        bestY = y;
+        break;
+      }
+      if (sep > bestSep) {
+        bestSep = sep;
+        bestX = x;
+        bestY = y;
+      }
+    }
+    no.style.left = bestX + "px";
+    no.style.top = bestY + "px";
+  }
+
+  function dodge() {
+    dodges++;
+    no.classList.add("runaway");
+    no.textContent = labels[dodges % labels.length];
+    place();
+  }
+
+  no.addEventListener("pointerenter", function (e) {
+    if (e.pointerType === "mouse") dodge();
+  });
+
+  no.addEventListener("pointerdown", function (e) {
+    if (e.pointerType !== "mouse") {
+      e.preventDefault();
+      dodge();
+    }
+  });
+
+  no.addEventListener("click", function (e) {
+    e.preventDefault();
+    dodge();
+  });
+
+  yes.addEventListener("click", function () {
+    ask.hidden = true;
+    answer.hidden = false;
+    answer.focus();
+    if (!reduce) {
+      for (var n = 0; n < 9; n++) {
+        (function (delay) {
+          setTimeout(function () {
+            streak(W * (0.25 + Math.random() * 0.5), H * (0.05 + Math.random() * 0.25), 12 + Math.random() * 8);
+          }, delay);
+        })(n * 160);
+      }
+    }
+  });
+
+  window.addEventListener("resize", function () {
+    if (!no.classList.contains("runaway")) return;
+    var maxX = Math.max(0, choices.clientWidth - no.offsetWidth);
+    var maxY = Math.max(0, choices.clientHeight - no.offsetHeight);
+    no.style.left = Math.min(parseFloat(no.style.left) || 0, maxX) + "px";
+    no.style.top = Math.min(parseFloat(no.style.top) || 0, maxY) + "px";
+  });
+})();
+</script>
+
+</body></html>
